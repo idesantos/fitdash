@@ -67,6 +67,12 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
+/* Reserva para iOS 15 ou anterior, que não conhece clip. */
+@supports not (overflow-x: clip) {
+  body {
+    overflow-x: hidden;
+  }
+}
 
 img,
 svg,
@@ -243,7 +249,7 @@ ol {
   flex: none;
 }
 /* Tela estreita (celular pequeno, dobrável fechado, Android com fonte ou zoom aumentado): o texto do botão quebra em vez de vazar. */
-@media (max-width: 340px) {
+@media (max-width: 300px) {
   .btn {
     max-width: 100%;
     padding-inline: 18px;
