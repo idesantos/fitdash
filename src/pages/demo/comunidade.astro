@@ -64,7 +64,7 @@ const colunas = [0, 1, 2].map((c) => fotos.filter((_, i) => i % 3 === c));
     color: var(--d-accent);
   }
   .demo--comunidade .d-dep__grid {
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   }
   .demo--comunidade .d-dep__item:nth-child(3n + 1) {
     background: var(--d-fg);

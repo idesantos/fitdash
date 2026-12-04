@@ -1063,6 +1063,7 @@ const ufs = 'AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO R
   }
   .model__box {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 8px;
     height: 100%;
     padding: 8px 8px 14px;
@@ -1073,6 +1074,7 @@ const ufs = 'AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO R
   }
   .model__t {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: baseline;
     gap: 8px;

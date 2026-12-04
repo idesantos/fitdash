@@ -5,6 +5,8 @@ import Lenis from 'lenis';
 gsap.registerPlugin(ScrollTrigger);
 
 export const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Sem .js (o aviso do Base.astro desistiu de esperar este script), a página já está à mostra: não esconde de novo.
+const entrada = !reduced && document.documentElement.classList.contains('js');
 
 // ---------- Rolagem suave ----------
 export const lenis = reduced ? null : new Lenis({ lerp: 0.11, wheelMultiplier: 0.95 });
@@ -50,7 +52,7 @@ function split(el: HTMLElement) {
 }
 document.querySelectorAll<HTMLElement>('[data-split]').forEach((el) => {
   split(el);
-  if (reduced) return;
+  if (!entrada) return;
   gsap.fromTo(
     el.querySelectorAll('.w > span'),
     { yPercent: 105, y: 0, skewX: 14 },
@@ -67,13 +69,15 @@ document.querySelectorAll<HTMLElement>('[data-split]').forEach((el) => {
 });
 
 // ---------- Blocos que sobem ----------
-if (!reduced) {
+if (entrada) {
   ScrollTrigger.batch('[data-reveal]', {
     start: 'top 90%',
     once: true,
     onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 0.9, ease: 'expo.out', stagger: 0.08, overwrite: true }),
   });
 }
+// Avisa o Base.astro que a animação de entrada está ligada.
+(window as any).__fdMotion = true;
 
 // ---------- Cabeçalho ----------
 const header = document.querySelector<HTMLElement>('[data-header]');
