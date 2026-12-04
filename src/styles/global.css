@@ -178,11 +178,12 @@ ol {
 .paper .eyebrow {
   color: var(--c-blue);
 }
+/* O mínimo encolhe abaixo de ~360px para palavras longas ("mensalidades.") caberem na linha. */
 .h-xl {
-  font-size: clamp(42px, 6.6vw, 104px);
+  font-size: clamp(min(42px, 11.6vw), 6.6vw, 104px);
 }
 .h-lg {
-  font-size: clamp(34px, 4.6vw, 68px);
+  font-size: clamp(min(34px, 9.4vw), 4.6vw, 68px);
 }
 .h-md {
   font-size: clamp(26px, 2.8vw, 40px);
@@ -240,6 +241,16 @@ ol {
   width: 20px;
   height: 20px;
   flex: none;
+}
+/* Tela estreita (celular pequeno, dobrável fechado, Android com fonte ou zoom aumentado): o texto do botão quebra em vez de vazar. */
+@media (max-width: 340px) {
+  .btn {
+    max-width: 100%;
+    padding-inline: 18px;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.15;
+  }
 }
 .btn:hover {
   transform: skewX(var(--slant)) translateY(-2px);

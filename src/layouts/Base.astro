@@ -33,7 +33,13 @@ const ogUrl = new URL(og.src, Astro.site);
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />
     <script is:inline>
-      document.documentElement.classList.add('js');
+      // A classe .js esconde títulos e blocos até a animação de entrada mostrá-los.
+      // Se o JS do site não rodar (celular antigo, rede ruim, erro), a página aparece inteira, sem animação.
+      (function (d) {
+        try { new Function('var a; a ??= a?.b; return a'); } catch (e) { return; }
+        d.classList.add('js');
+        setTimeout(function () { if (!window.__fdMotion) d.classList.remove('js'); }, 3500);
+      })(document.documentElement);
     </script>
   </head>
   <body>

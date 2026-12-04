@@ -23,14 +23,16 @@ document.addEventListener('click', (e) => {
   lenis ? lenis.scrollTo(alvo, { offset: -70 }) : alvo.scrollIntoView();
 });
 
-// Revelação ao rolar
-if (!reduced) {
+// Revelação ao rolar. Sem .js (o aviso do DemoPage.astro desistiu de esperar este script), a página já está à mostra.
+if (!reduced && document.documentElement.classList.contains('js')) {
   ScrollTrigger.batch('[data-r]', {
     start: 'top 90%',
     once: true,
     onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 0.9, ease: 'expo.out', stagger: 0.07, overwrite: 'auto' }),
   });
 }
+// Avisa o DemoPage.astro que a revelação está ligada.
+(window as any).__fdMotion = true;
 
 // Cabeçalho: sobe para o topo quando a faixa da demo sai da tela, fica sólido e some ao descer.
 const hdr = document.querySelector<HTMLElement>('[data-dhdr]');
